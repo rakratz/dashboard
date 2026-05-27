@@ -1,0 +1,61 @@
+/* Efeitos de Animação Suave para os Cards de KPI */
+.kpi-card {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05), 0 8px 16px -6px rgba(0, 0, 0, 0.05);
+}
+
+/* Modo escuro customizações extras para sombras */
+.dark .kpi-card:hover {
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3), 0 8px 16px -6px rgba(0, 0, 0, 0.3);
+}
+
+/* Efeito Hover nas Linhas da Tabela (Destaque Visual) */
+#data-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+#data-table tbody tr:hover {
+    background-color: rgba(59, 130, 246, 0.04); /* Azul bem suave */
+}
+.dark #data-table tbody tr:hover {
+    background-color: rgba(59, 130, 246, 0.08);
+}
+
+/* Estilização para impressão limpa */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    aside, #search-input, #table-pagination, .bg-slate-50\/50 {
+        display: none !important;
+    }
+    main {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+    .kpi-card {
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: none !important;
+        transform: none !important;
+    }
+}
+
+/* Esconder barra de rolagem mantendo funcionalidade */
+.overflow-x-auto::-webkit-scrollbar {
+    height: 6px;
+}
+.overflow-x-auto::-webkit-scrollbar-track {
+    background: transparent;
+}
+.overflow-x-auto::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+.dark class .overflow-x-auto::-webkit-scrollbar-thumb {
+    background: #475569;
+}
